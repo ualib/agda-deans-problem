@@ -97,7 +97,7 @@ open import Level                                  using ( Level )
 open import Relation.Binary.Definitions            using ( DecidableEquality )
 open import Relation.Binary.PropositionalEquality  using ( sym ; subst )
 open import Relation.Nullary                       using ( ¬_ )
-open import Relation.Nullary.Decidable.Core        using ( Dec ; ¬? ; _×-dec_ )
+open import Relation.Nullary.Decidable.Core        using ( Dec ; ¬? ; _×?_ )
 
 -- Imports from the Agda Universal Algebra Library ------------------------------
 open import Lattices.Free.Canonical.Basic  using  ( _≰ʷ_ ; ≈ʷ-trans )
@@ -262,7 +262,7 @@ module DecideBox {X : Type χ} (_≟_ : DecidableEquality X) where
   -- Irredundance at one index, and at all three.
   irredundantAt? : (lo hi : Fin 3 → LatTerm X) (i : Fin 3)
     → Dec (IrredundantAt lo hi i)
-  irredundantAt? lo hi i =  ¬? (lo i ≤ʷ? hi (other₁ i) ∨̇ hi (other₂ i)) ×-dec
+  irredundantAt? lo hi i =  ¬? (lo i ≤ʷ? hi (other₁ i) ∨̇ hi (other₂ i)) ×?
                             ¬? (lo (other₁ i) ∧̇ lo (other₂ i) ≤ʷ? hi i)
 
   stronglyIrredundant? : (lo hi : Fin 3 → LatTerm X)
@@ -271,7 +271,7 @@ module DecideBox {X : Type χ} (_≟_ : DecidableEquality X) where
 
   -- A triple in a box.
   inBox? : (lo hi : Fin 3 → LatTerm X) (τ : Sub (Fin 3) X) → Dec (InBox lo hi τ)
-  inBox? lo hi τ = all? λ i → lo i ≤ʷ? τ i ×-dec τ i ≤ʷ? hi i
+  inBox? lo hi τ = all? λ i → lo i ≤ʷ? τ i ×? τ i ≤ʷ? hi i
 ```
 
 #### What remains

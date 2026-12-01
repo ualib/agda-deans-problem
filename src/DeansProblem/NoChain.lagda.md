@@ -39,7 +39,7 @@ open import Agda.Primitive                using  ( Setω ) renaming ( Set to Typ
 -- Imports from the Agda Standard Library ---------------------------------------
 open import Data.Empty                    using  ( ⊥ ; ⊥-elim )
 open import Data.Fin.Base                 using  ( Fin ; toℕ ; punchOut )
-open import Data.Fin.Properties           using  ( punchOut-injective ; _≟_ ; ¬∀⟶∃¬ )
+open import Data.Fin.Properties           using  ( punchOut-injective ; _≟_ ; ¬∀⇒∃¬ )
 open import Data.List.Base                using  ( length ; allFin )
 open import Data.List.Membership.Propositional.Properties
                                           using  ( ∈-allFin )
@@ -280,7 +280,7 @@ module _ (_≟ˣ_ : DecidableEquality X) (c : Chain X) where
   chain-escapes : Escapes bottom-color
   chain-escapes h inc j m =
     let (i , different) =
-          ¬∀⟶∃¬  (suc (code-count (h j)))
+          ¬∀⇒∃¬  (suc (code-count (h j)))
                  (λ i → bottom-color (h j) ≡ bottom-color (h (position i)))
                  (λ i → bottom-color (h j) ≟ bottom-color (h (position i)))
                  (recurrences-bounded (h j) (λ i → h (position i))

@@ -58,7 +58,7 @@ open import Agda.Primitive  using () renaming ( Set to Type )
 -- Imports from the Agda Standard Library ---------------------------------------
 open import Data.Empty                             using  ( ⊥-elim )
 open import Data.Fin.Base                          using  ( Fin )
-open import Data.Fin.Properties                    using  ( _≟_ ; any? ; all? ; ¬∀⟶∃¬ )
+open import Data.Fin.Properties                    using  ( _≟_ ; any? ; all? ; ¬∀⇒∃¬ )
 open import Data.Nat.Base                          using  ( ℕ ; suc )
 open import Data.Product                           using  ( Σ-syntax ; _×_ ; _,_
                                                           ; proj₁ ; proj₂ )
@@ -231,7 +231,7 @@ generator, and a finite search finds it (`copy-misses`{.AgdaFunction}), as
            → Σ[ g ∈ Fin 3 ] (∀ i → ¬ (ℊ g ≈ʷ copy-terms k i))
     search k (yes covered)  = ⊥-elim (ascends k .proj₂ (covered→⊇ k covered))
     search k (no ¬covered)  =
-      let (g , ¬∃) = ¬∀⟶∃¬ 3 _ (λ g → any? (λ i → ℊ g ≈ʷ? copy-terms k i)) ¬covered
+      let (g , ¬∃) = ¬∀⇒∃¬ 3 _ (λ g → any? (λ i → ℊ g ≈ʷ? copy-terms k i)) ¬covered
       in g , λ i e → ¬∃ (i , e)
 
   -- Some generator of FL(3) is none of the terms of the k-th step.

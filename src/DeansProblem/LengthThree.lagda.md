@@ -81,7 +81,7 @@ open import Relation.Binary.Definitions            using  ( DecidableEquality )
 open import Relation.Binary.PropositionalEquality  using  ( _≡_ ; _≢_ ; refl
                                                           ; sym ; cong ; subst )
 open import Relation.Nullary                       using  ( ¬_ )
-open import Relation.Nullary.Decidable             using  ( from-yes ; _⊎-dec_ )
+open import Relation.Nullary.Decidable             using  ( from-yes ; _⊎?_ )
 
 -- Imports from agda-lattices ------------------------------------------------------
 open import Lattices.Free using  ( module Canonicalization ; module Decision ; CTerm
@@ -140,7 +140,7 @@ private
          (allFin 3)
   c≤join-dec =
     from-yes
-      (all?  (λ z → all?  (λ g → all?  (λ g′ → g ≟ g′ ⊎-dec c z ≤ʷ? ℊ g ∨̇ ℊ g′)
+      (all?  (λ z → all?  (λ g → all?  (λ g′ → g ≟ g′ ⊎? c z ≤ʷ? ℊ g ∨̇ ℊ g′)
                                        (allFin 3))
                           (allFin 3))
              (allFin 3))

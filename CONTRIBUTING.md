@@ -35,7 +35,7 @@ it follows, the commands that check it, and the review it gets.
 
 The toolchain is the repository's Nix flake: Nix 2.28 or later, with flakes
 enabled.  The README's [Checking it][checking] says how to fetch the
-pre-release Agda from the binary cache instead of building it (about an hour).
+pinned Agda from the binary cache instead of building it (about an hour).
 From a clone, the following checks the whole development:
 
     nix develop --command make check

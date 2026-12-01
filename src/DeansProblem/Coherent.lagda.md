@@ -89,7 +89,7 @@ open import Agda.Primitive  using ( Setω ) renaming ( Set to Type )
 open import Data.Empty                             using  ( ⊥-elim )
 open import Data.Fin.Base                          using  ( Fin ; zero ; suc )
 open import Data.Fin.Properties                    using  ( _≟_ ; any? ; all?
-                                                          ; ¬∀⟶∃¬ )
+                                                          ; ¬∀⇒∃¬ )
 open import Data.List.Base                         using  ( allFin ; length )
 open import Data.List.Relation.Unary.Any           using  ( Any )
 open import Data.List.Membership.Propositional.Properties
@@ -381,7 +381,7 @@ module _ (F : FixedSublattice) where
     search (yes all) =
       ⊥-elim (missed∉θ missed (≈ʷ-sym (fixed-generator all missed)))
     search (no ¬all) =
-      let (f , ¬∃) = ¬∀⟶∃¬ 3 _ (λ f → any? (λ i → ℊ f ≈ʷ? Θ i)) ¬all
+      let (f , ¬∃) = ¬∀⇒∃¬ 3 _ (λ f → any? (λ i → ℊ f ≈ʷ? Θ i)) ¬all
       in f , λ i e → ¬∃ (i , e)
 
   -- Some generator of FL(3) is none of the Θ i.

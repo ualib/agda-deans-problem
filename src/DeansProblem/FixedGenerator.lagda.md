@@ -93,7 +93,7 @@ open import Relation.Binary.PropositionalEquality
                                                        ; subst ; subst₂ )
 open import Relation.Nullary                    using  ( ¬_ )
 open import Relation.Nullary.Decidable.Core     using  ( Dec ; yes ; no ; from-yes
-                                                       ; map′ ; ¬? ; _×-dec_ )
+                                                       ; map′ ; ¬? ; _×?_ )
 
 import Data.List.Relation.Unary.Any as Any
 
@@ -321,30 +321,30 @@ allNoGenᴹ?  : (as : List (CMand (Fin 3))) → Dec (All NoGenᴹ as)
 noGenᶜ? (genᶜ g) = yes ngen
 noGenᶜ? (joinᶜ h t) = map′  (λ (p , ps) → njoin (p ∷ ps))
                             (λ { (njoin (p ∷ ps)) → p , ps })
-                            (noGenᴶ? h ×-dec allNoGenᴶ? t)
+                            (noGenᴶ? h ×? allNoGenᴶ? t)
 noGenᶜ? (meetᶜ h t) = map′  (λ (p , ps) → nmeet (p ∷ ps))
                             (λ { (nmeet (p ∷ ps)) → p , ps })
-                            (noGenᴹ? h ×-dec allNoGenᴹ? t)
+                            (noGenᴹ? h ×? allNoGenᴹ? t)
 
 noGenᴶ? (jgen g) = yes njgen
 noGenᴶ? (jmeet h t) = map′  (λ (p , ps) → njmeet (p ∷ ps))
                             (λ { (njmeet (p ∷ ps)) → p , ps })
-                            (noGenᴹ? h ×-dec allNoGenᴹ? t)
+                            (noGenᴹ? h ×? allNoGenᴹ? t)
 
 noGenᴹ? (mgen g) = no (λ ())
 noGenᴹ? (mjoin h t) = map′  (λ (p , ps) → nmjoin (p ∷ ps))
                             (λ { (nmjoin (p ∷ ps)) → p , ps })
-                            (noGenᴶ? h ×-dec allNoGenᴶ? t)
+                            (noGenᴶ? h ×? allNoGenᴶ? t)
 
 allNoGenᴶ? [] = yes []
 allNoGenᴶ? (a ∷ as) = map′  (λ (p , ps) → p ∷ ps)
                             (λ { (p ∷ ps) → p , ps })
-                            (noGenᴶ? a ×-dec allNoGenᴶ? as)
+                            (noGenᴶ? a ×? allNoGenᴶ? as)
 
 allNoGenᴹ? [] = yes []
 allNoGenᴹ? (a ∷ as) = map′  (λ (p , ps) → p ∷ ps)
                             (λ { (p ∷ ps) → p , ps })
-                            (noGenᴹ? a ×-dec allNoGenᴹ? as)
+                            (noGenᴹ? a ×? allNoGenᴹ? as)
 
 -- An element named by a canonical term with no generator meetand.
 Rep : LatTerm (Fin 3) → Type
@@ -479,7 +479,7 @@ T₁₄ᶜ-names = refl
 
 -- They are canonical, with no generator meetand.
 T₁₄ᶜ-canonical : All (λ C → IsCanonical C × NoGenᶜ C) T₁₄ᶜ
-T₁₄ᶜ-canonical = from-yes (all? (λ C → isCanonical? C ×-dec noGenᶜ? C) T₁₄ᶜ)
+T₁₄ᶜ-canonical = from-yes (all? (λ C → isCanonical? C ×? noGenᶜ? C) T₁₄ᶜ)
 
 -- T₁₄ ⊆ S, up to equality.
 T₁₄→S : {w : LatTerm (Fin 3)} → Any (w ≈ʷ_) T₁₄ → NoGeneratorMeetand w

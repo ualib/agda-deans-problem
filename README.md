@@ -445,10 +445,13 @@ Library.  `CITATION.cff` gives the metadata for citing it, with the paper,
 [arXiv:2611.18541][paper], as its preferred citation.  The paper cites the
 release tagged [`v0.1.0`][release], whose notes are
 [`docs/releases/v0.1.0.md`](docs/releases/v0.1.0.md).  Zenodo archives
-every release, with two DOIs, as follows:
+every release under a DOI of its own, beside one DOI for the repository as a
+whole, as follows:
 
 +  [10.5281/zenodo.24375155][version-doi] names the release `v0.1.0`, the
    code the paper describes, and is the DOI to cite for it;
++  [10.5281/zenodo.24708079][v0.1.1-doi] names the release `v0.1.1`, the
+   same development on the released Agda 2.9.0 and standard library 2.4.1;
 +  [10.5281/zenodo.24375154][concept-doi] names the repository as a whole
    and resolves to its latest release.
 
@@ -481,4 +484,5 @@ statement and proof.
 [paper]: https://arxiv.org/abs/2611.18541
 [release]: https://github.com/ualib/agda-deans-problem/releases/tag/v0.1.0
 [version-doi]: https://doi.org/10.5281/zenodo.24375155
+[v0.1.1-doi]: https://doi.org/10.5281/zenodo.24708079
 [FJN]: https://doi.org/10.1090/surv/042
